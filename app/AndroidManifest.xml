@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8' ?>
-<manifest android:versionCode="4"
-          android:versionName="2.6"
+<manifest android:versionCode="5"
+          android:versionName="2.7"
           package="ru.king.web" xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-sdk android:minSdkVersion="21"
             android:targetSdkVersion="33" />
@@ -32,6 +32,9 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
+    <activity android:name=".DonateActivity"
+              android:exported="false"
+              android:configChanges="keyboardHidden|orientation|screenSize" />
     <activity android:name=".SettingsActivity"
               android:exported="false"
               android:configChanges="keyboardHidden|orientation|screenSize" />

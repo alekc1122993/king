@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -42,6 +46,22 @@ jobs:
           name: King-apk
           path: King.apk
 
+      # Каждый пуш в main обновляет предрелиз «latest»: ссылка одна и та же,
+      # внутри всегда свежий APK.
+      - name: Загрузить последнюю сборку
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Последняя сборка
+          prerelease: true
+          files: King.apk
+          body: |
+            Автосборка из `main`.
+            Коммит: `${{ github.sha }}`
+            Автор: @${{ github.actor }}
+
+      # Тег v* — полноценный релиз с тем же APK и историей изменений.
       - name: Релиз по тегу
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2

@@ -216,6 +216,14 @@ public class SettingsActivity extends Activity {
             }
         }));
 
+        body.addView(section("Поддержать автора"));
+
+        body.addView(row("Поддержать Кинг", "спасибо", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, DonateActivity.class));
+            }
+        }));
+
         body.addView(section("О программе"));
 
         TextView about = new TextView(this);
