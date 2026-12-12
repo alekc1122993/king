@@ -63,6 +63,7 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Сборка #${{ github.run_number }}
           draft: true
+          prerelease: true
           files: King.apk
           body: |
             Автосборка из `main`.
