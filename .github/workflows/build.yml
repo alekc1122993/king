@@ -26,11 +26,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # setup-android@v3 сейчас падает: он ставит пакет "tools", которого нет
+      # в новых cmdline-tools. Берём SDK с раннера и доставляем нужное сами.
       - name: Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Platform и build-tools
-        run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKM="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)"
+          [ -n "$SDKM" ] || { echo "sdkmanager не найден в $SDK" >&2; exit 1; }
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "platforms;android-33" "build-tools;33.0.2"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
 
       - name: Инструменты сборки
         run: |
