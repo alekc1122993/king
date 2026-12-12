@@ -46,11 +46,43 @@ jobs:
       - name: Сборка APK
         run: ./build.sh
 
+      - name: Сборка AAB
+        run: |
+          set -e
+          VCODE="$(grep -oP 'versionCode="\K[0-9]+' app/AndroidManifest.xml)"
+          VNAME="$(grep -oP 'versionName="\K[^"]+' app/AndroidManifest.xml)"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -Vr | head -1)"
+          AAPT2="$BT/aapt2"
+          rm -rf aab King.aab
+          mkdir -p aab/module/manifest aab/module/dex aab/module/assets
+          "$AAPT2" compile --dir app/resources/package_1/res -o aab/res.zip
+          "$AAPT2" link -o aab/proto.apk \
+            --manifest app/AndroidManifest.xml \
+            -I "$ANDROID_HOME/platforms/android-33/android.jar" \
+            --proto-format -R aab/res.zip \
+            --min-sdk-version 21 --target-sdk-version 35 \
+            --version-code "$VCODE" --version-name "$VNAME" \
+            --auto-add-overlay
+          unzip -q aab/proto.apk -d aab/proto
+          cp aab/proto/AndroidManifest.xml aab/module/manifest/
+          cp aab/proto/resources.pb aab/module/
+          [ -d aab/proto/res ] && cp -r aab/proto/res aab/module/
+          cp dex/classes.dex aab/module/dex/
+          cp -r app/assets/. aab/module/assets/
+          ( cd aab/module && zip -qr ../base.zip . )
+          curl -sL -o aab/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar aab/bundletool.jar build-bundle --modules=aab/base.zip --output=King.aab
+          jarsigner -keystore tools/debug.keystore -storepass android -keypass android \
+            -sigalg SHA256withRSA -digestalg SHA-256 King.aab androiddebugkey
+          ls -lh King.aab
+
       - name: Артефакт
         uses: actions/upload-artifact@v4
         with:
-          name: King-apk
-          path: King.apk
+          name: King-builds
+          path: |
+            King.apk
+            King.aab
 
       # Каждый пуш в main публикует отдельную сборку.
       # Репозиторий с неизменяемыми релизами: сначала черновик (туда можно
@@ -64,7 +96,9 @@ jobs:
           name: Сборка #${{ github.run_number }}
           draft: true
           prerelease: true
-          files: King.apk
+          files: |
+            King.apk
+            King.aab
           body: |
             Автосборка из `main`.
             Коммит: `${{ github.sha }}`
@@ -83,7 +117,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          files: King.apk
+          files: |
+            King.apk
+            King.aab
           generate_release_notes: true
 
       - name: Опубликовать релиз по тегу
