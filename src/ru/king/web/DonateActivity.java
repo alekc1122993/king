@@ -32,15 +32,17 @@ public class DonateActivity extends Activity {
     private static final int LINE = MainActivity.LINE;
 
     /** Ссылка на Boosty, например https://boosty.to/king */
-    static final String BOOSTY = "";
+    static final String BOOSTY = "https://boosty.to/aelekc961";
     /** DonationAlerts, например https://www.donationalerts.com/r/king */
-    static final String DONATION_ALERTS = "";
+    static final String DONATION_ALERTS = "https://www.donationalerts.com/r/Kingston";
     /** ЮMoney, например https://yoomoney.ru/to/410011234567890 */
-    static final String YOOMONEY = "";
+    static final String YOOMONEY = "https://yoomoney.ru/to/4100119708973376";
     /** USDT TRC-20: адрес кошелька */
     static final String USDT_TRC20 = "";
+    /** USDT в сети TON: адрес кошелька */
+    static final String USDT_TON = "UQAmgaVu-0ZCr-1OKsI3nDlIoIbOYl_xYnGfnITrkK7ju_il";
     /** TON: адрес кошелька */
-    static final String TON = "";
+    static final String TON = "UQAmgaVu-0ZCr-1OKsI3nDlIoIbOYl_xYnGfnITrkK7ju_il";
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -99,6 +101,12 @@ public class DonateActivity extends Activity {
             any = true;
             body.addView(item("USDT (TRC-20)", shortAddr(USDT_TRC20), new View.OnClickListener() {
                 @Override public void onClick(View v) { copy("Адрес USDT", USDT_TRC20); }
+            }));
+        }
+        if (USDT_TON.length() > 0) {
+            any = true;
+            body.addView(item("USDT (TON)", shortAddr(USDT_TON), new View.OnClickListener() {
+                @Override public void onClick(View v) { copy("Адрес USDT (TON)", USDT_TON); }
             }));
         }
         if (TON.length() > 0) {

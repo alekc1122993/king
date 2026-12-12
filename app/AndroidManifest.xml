@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8' ?>
-<manifest android:versionCode="5"
-          android:versionName="2.7"
+<manifest android:versionCode="6"
+          android:versionName="2.8"
           package="ru.king.web" xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-sdk android:minSdkVersion="21"
             android:targetSdkVersion="33" />
