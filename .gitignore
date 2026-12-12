@@ -1,0 +1,21 @@
+# сборка
+classes/
+dex/
+signclasses/
+app-unsigned.apk
+*.idsig
+*.apk.bak
+base.apk.bak
+*.aab
+
+# apk собираются, в репозиторий не кладём (кроме оболочки base.apk)
+*.apk
+!base.apk
+
+# инструменты: большие и с приватным ключом
+tools/*.jar
+tools/*.keystore
+
+# системное
+.DS_Store
+Thumbs.db
