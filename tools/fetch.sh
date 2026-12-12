@@ -12,21 +12,26 @@ PLATFORM="$(ls -d "$SDK"/platforms/android-33 2>/dev/null | head -1)"
 [ -n "$PLATFORM" ] || PLATFORM="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1)"
 [ -n "$PLATFORM" ] || { echo "Нет platforms/android-*" >&2; exit 1; }
 
-# build-tools: самая новая версия, где реально есть r8.jar и apksigner.jar.
+# build-tools: самая новая версия с apksigner.jar и компилятором D8.
+# В новых build-tools нет lib/r8.jar, зато есть lib/d8.jar — класс D8 лежит там.
 BT=""
 for d in $(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -Vr); do
-    if [ -f "$d/lib/r8.jar" ] && [ -f "$d/lib/apksigner.jar" ]; then
+    if [ -f "$d/lib/apksigner.jar" ] && { [ -f "$d/lib/r8.jar" ] || [ -f "$d/lib/d8.jar" ]; }; then
         BT="$d"
         break
     fi
 done
-[ -n "$BT" ] || { echo "Нет build-tools с lib/r8.jar и lib/apksigner.jar" >&2; exit 1; }
+[ -n "$BT" ] || { echo "Нет build-tools с lib/d8.jar и lib/apksigner.jar" >&2; exit 1; }
 
 echo "platform: $(basename "$PLATFORM")"
 echo "build-tools: $(basename "$BT")"
 
 cp "$PLATFORM/android.jar" tools/android.jar
-cp "$BT/lib/r8.jar" tools/r8.jar
+if [ -f "$BT/lib/r8.jar" ]; then
+    cp "$BT/lib/r8.jar" tools/r8.jar
+else
+    cp "$BT/lib/d8.jar" tools/r8.jar
+fi
 cp "$BT/lib/apksigner.jar" tools/apksig.jar
 
 if [ ! -f tools/debug.keystore ]; then
