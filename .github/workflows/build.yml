@@ -46,14 +46,15 @@ jobs:
           name: King-apk
           path: King.apk
 
-      # Каждый пуш в main обновляет предрелиз «latest»: ссылка одна и та же,
-      # внутри всегда свежий APK.
-      - name: Загрузить последнюю сборку
+      # Каждый пуш в main публикует отдельную сборку.
+      # Включены неизменяемые релизы, поэтому тег всегда новый:
+      # переиспользовать «latest» нельзя.
+      - name: Загрузить сборку из main
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: Последняя сборка
+          tag_name: build-${{ github.run_number }}
+          name: Сборка #${{ github.run_number }}
           prerelease: true
           files: King.apk
           body: |
