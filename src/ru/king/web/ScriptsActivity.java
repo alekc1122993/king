@@ -115,6 +115,7 @@ public class ScriptsActivity extends Activity {
             }
         }
 
+        MainActivity.applyEdgeToEdge(this, root);
         MainActivity.applyFont(root);
         setContentView(root);
     }
@@ -265,6 +266,7 @@ public class ScriptsActivity extends Activity {
         }
 
         root.addView(buttons);
+        MainActivity.applyEdgeToEdge(this, root);
         MainActivity.applyFont(root);
         codeField.setTypeface(Typeface.MONOSPACE);
         setContentView(root);

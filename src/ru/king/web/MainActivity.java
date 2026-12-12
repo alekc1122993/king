@@ -187,6 +187,7 @@ public class MainActivity extends Activity {
         tlp.setMargins(dp(8), 0, dp(8), dp(8));
         stage.addView(translateBar, tlp);
 
+        applyEdgeToEdge(this, root);
         applyFont(root);
         setContentView(root);
         showScreen(SCREEN_HOME);
@@ -273,6 +274,40 @@ public class MainActivity extends Activity {
             cachedBrand = Typeface.create(systemFont(), Typeface.BOLD);
         }
         return cachedBrand;
+    }
+
+    /**
+     * Edge-to-edge для targetSdk 35: рисуем под системными панелями и сами
+     * добавляем отступы, чтобы шапка не уезжала под статус-бар.
+     */
+    static void applyEdgeToEdge(final android.app.Activity a, final View root) {
+        android.view.Window w = a.getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            w.setDecorFitsSystemWindows(false);
+        } else {
+            w.getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
+                int top;
+                int bottom;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.graphics.Insets i = insets.getInsets(
+                            android.view.WindowInsets.Type.systemBars()
+                                    | android.view.WindowInsets.Type.displayCutout());
+                    top = i.top;
+                    bottom = i.bottom;
+                } else {
+                    top = insets.getSystemWindowInsetTop();
+                    bottom = insets.getSystemWindowInsetBottom();
+                }
+                v.setPadding(0, top, 0, bottom);
+                return insets;
+            }
+        });
     }
 
     static void applyFont(View root) {

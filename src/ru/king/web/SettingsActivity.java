@@ -233,6 +233,7 @@ public class SettingsActivity extends Activity {
         about.setPadding(dp(4), dp(4), dp(4), dp(4));
         body.addView(about);
 
+        MainActivity.applyEdgeToEdge(this, root);
         MainActivity.applyFont(root);
         setContentView(root);
     }

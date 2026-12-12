@@ -132,6 +132,7 @@ public class DonateActivity extends Activity {
         note.setPadding(dp(4), dp(12), dp(4), 0);
         body.addView(note);
 
+        MainActivity.applyEdgeToEdge(this, root);
         MainActivity.applyFont(root);
         setContentView(root);
     }
