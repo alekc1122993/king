@@ -7,24 +7,27 @@ cd "$(dirname "$0")/.."
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
 [ -d "$SDK" ] || { echo "Нет Android SDK: укажи ANDROID_HOME" >&2; exit 1; }
 
-PLATFORM="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1)"
-BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1)"
+# Платформа: android-33, если есть, иначе самая новая.
+PLATFORM="$(ls -d "$SDK"/platforms/android-33 2>/dev/null | head -1)"
+[ -n "$PLATFORM" ] || PLATFORM="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1)"
 [ -n "$PLATFORM" ] || { echo "Нет platforms/android-*" >&2; exit 1; }
-[ -n "$BT" ] || { echo "Нет build-tools/*" >&2; exit 1; }
+
+# build-tools: самая новая версия, где реально есть r8.jar и apksigner.jar.
+BT=""
+for d in $(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -Vr); do
+    if [ -f "$d/lib/r8.jar" ] && [ -f "$d/lib/apksigner.jar" ]; then
+        BT="$d"
+        break
+    fi
+done
+[ -n "$BT" ] || { echo "Нет build-tools с lib/r8.jar и lib/apksigner.jar" >&2; exit 1; }
 
 echo "platform: $(basename "$PLATFORM")"
 echo "build-tools: $(basename "$BT")"
 
 cp "$PLATFORM/android.jar" tools/android.jar
 cp "$BT/lib/r8.jar" tools/r8.jar
-if [ -f "$BT/lib/apksigner.jar" ]; then
-    cp "$BT/lib/apksigner.jar" tools/apksig.jar
-elif [ -f "$BT/lib/apksig.jar" ]; then
-    cp "$BT/lib/apksig.jar" tools/apksig.jar
-else
-    echo "Не нашёл apksig.jar в build-tools" >&2
-    exit 1
-fi
+cp "$BT/lib/apksigner.jar" tools/apksig.jar
 
 if [ ! -f tools/debug.keystore ]; then
     keytool -genkeypair -keystore tools/debug.keystore \
