@@ -15,6 +15,10 @@ base.apk.bak
 # инструменты: большие и с приватным ключом
 tools/*.jar
 tools/*.keystore
+tools/*.jks
+*.jks
+*.keystore
+*.pass
 
 # системное
 .DS_Store

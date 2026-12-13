@@ -197,6 +197,26 @@ public class SettingsActivity extends Activity {
         });
         body.addView(adblock);
 
+        Switch ads = new Switch(this);
+        ads.setText("Показывать рекламу внизу экрана");
+        ads.setTextColor(TEXT);
+        ads.setTextSize(15);
+        ads.setPadding(dp(4), dp(6), dp(4), dp(6));
+        ads.setChecked(prefs.getBoolean("ads", true));
+        ads.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putBoolean("ads", isChecked).apply();
+            }
+        });
+        body.addView(ads);
+
+        TextView adsNote = new TextView(this);
+        adsNote.setText("Реклама помогает развивать Кинг. Её можно выключить в любой момент.");
+        adsNote.setTextColor(MUTED);
+        adsNote.setTextSize(12);
+        adsNote.setPadding(dp(4), 0, dp(4), dp(8));
+        body.addView(adsNote);
+
         body.addView(row("Мои скрипты", scriptCount() + " шт.", new View.OnClickListener() {
             @Override public void onClick(View v) {
                 startActivity(new Intent(SettingsActivity.this, ScriptsActivity.class));

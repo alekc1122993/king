@@ -11,13 +11,15 @@ import java.util.List;
 
 public class Sign {
     public static void main(String[] args) throws Exception {
-        char[] pass = "android".toCharArray();
+        String pass = args.length > 3 ? args[3] : "android";
+        String alias = args.length > 4 ? args[4] : "androiddebugkey";
+        String keyPass = args.length > 5 ? args[5] : pass;
         KeyStore ks = KeyStore.getInstance("JKS");
         try (FileInputStream in = new FileInputStream(args[0])) {
-            ks.load(in, pass);
+            ks.load(in, pass.toCharArray());
         }
-        PrivateKey key = (PrivateKey) ks.getKey("androiddebugkey", pass);
-        Certificate cert = ks.getCertificate("androiddebugkey");
+        PrivateKey key = (PrivateKey) ks.getKey(alias, keyPass.toCharArray());
+        Certificate cert = ks.getCertificate(alias);
         List<X509Certificate> certs = new ArrayList<X509Certificate>();
         certs.add((X509Certificate) cert);
         ApkSigner.SignerConfig cfg = new ApkSigner.SignerConfig.Builder("CERT", key, certs).build();

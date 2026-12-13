@@ -18,5 +18,9 @@ with zipfile.ZipFile('app-unsigned.apk', 'a') as z:
             comp = zipfile.ZIP_STORED if f.lower().endswith('.ttf') else zipfile.ZIP_DEFLATED
             z.write(full, arc, comp)
 PY
-java -cp tools/apksig.jar:signclasses Sign tools/debug.keystore app-unsigned.apk King.apk
+KS="${KING_STORE_FILE:-tools/debug.keystore}"
+KSPASS="${KING_STORE_PASS:-android}"
+ALIAS="${KING_KEY_ALIAS:-androiddebugkey}"
+KPASS="${KING_KEY_PASS:-$KSPASS}"
+java -cp tools/apksig.jar:signclasses Sign "$KS" app-unsigned.apk King.apk "$KSPASS" "$ALIAS" "$KPASS"
 ls -lh King.apk

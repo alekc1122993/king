@@ -1,10 +1,11 @@
 <?xml version='1.0' encoding='utf-8' ?>
-<manifest android:versionCode="7"
-          android:versionName="2.9"
+<manifest android:versionCode="8"
+          android:versionName="3.0"
           package="ru.king.web" xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-sdk android:minSdkVersion="21"
             android:targetSdkVersion="35" />
   <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <uses-permission android:name="android.permission.SET_WALLPAPER" />
   <supports-screens android:smallScreens="true"
                     android:normalScreens="true"
@@ -23,6 +24,8 @@
                android:icon="@drawable/app_icon"
                android:usesCleartextTraffic="true"
                android:installLocation="auto">
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID"
+               android:value="ca-app-pub-3940256099942544~3347511713" />
     <activity android:name=".MainActivity"
               android:exported="true"
               android:configChanges="keyboardHidden|orientation|screenSize">

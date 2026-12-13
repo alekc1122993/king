@@ -17,6 +17,9 @@ settings.
 **Less noise.** A built-in blocker cuts ad and tracker requests at page level — no
 extensions, no subscriptions.
 
+**One ad.** The free version shows a single banner at the bottom. You can turn it off
+in settings; King stays free.
+
 **Dark theme.** A tidy dark UI, custom fonts and wallpapers. Easy on the eyes day and
 night.
 
