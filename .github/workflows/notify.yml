@@ -1,0 +1,36 @@
+name: notify
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Состояние
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: mail-state-${{ github.run_id }}
+          restore-keys: mail-state-
+
+      - name: Проверить почту
+        env:
+          TG: ${{ secrets.KING_TG_TOKEN }}
+          CHAT: ${{ secrets.KING_TG_CHAT }}
+          GMAIL_PASS: ${{ secrets.KING_GMAIL_PASS }}
+        run: python3 scripts/notify.py
+
+      - name: Сохранить состояние
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: mail-state-${{ github.run_id }}
