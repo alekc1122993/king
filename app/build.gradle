@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Ключ подписи: в CI приходит из секретов (KING_KEYSTORE → $RUNNER_TEMP/king.jks).
+// Без него собираем на отладочном ключе, чтобы работала обычная сборка.
+def ksPath = System.getenv('KING_STORE_FILE')
+def ksPass = System.getenv('KING_STORE_PASS') ?: 'android'
+def ksAlias = System.getenv('KING_KEY_ALIAS') ?: 'androiddebugkey'
+def ksKeyPass = System.getenv('KING_KEY_PASS') ?: ksPass
+
+android {
+    namespace 'ru.king.web'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ru.king.web'
+        minSdk 21
+        targetSdk 35
+        versionCode 8
+        versionName '3.0'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['../src']
+            res.srcDirs = ['resources/package_1/res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(ksPath ?: '../tools/debug.keystore')
+            storePassword ksPass
+            keyAlias ksAlias
+            keyPassword ksKeyPass
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Реклама внизу браузера. Без неё приложение работает как раньше.
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+}

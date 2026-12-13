@@ -37,6 +37,11 @@ public class DonateActivity extends Activity {
     static final String DONATION_ALERTS = "https://www.donationalerts.com/r/Kingston";
     /** ЮMoney, например https://yoomoney.ru/to/410011234567890 */
     static final String YOOMONEY = "https://yoomoney.ru/to/4100119708973376";
+    /** Цель сбора: аккаунт разработчика Google Play. */
+    static final int GOAL_USD = 25;
+    /** Сколько уже собрано, в долларах — обновляется перед сборкой. */
+    static final int RAISED_USD = 0;
+
     /** USDT TRC-20: адрес кошелька */
     static final String USDT_TRC20 = "";
     /** USDT в сети TON: адрес кошелька */
@@ -76,6 +81,8 @@ public class DonateActivity extends Activity {
         intro.setLineSpacing(dp(2), 1f);
         intro.setPadding(dp(4), dp(4), dp(4), dp(10));
         body.addView(intro);
+
+        if (RAISED_USD < GOAL_USD) body.addView(goalCard());
 
         boolean any = false;
 
@@ -135,6 +142,58 @@ public class DonateActivity extends Activity {
         MainActivity.applyEdgeToEdge(this, root);
         MainActivity.applyFont(root);
         setContentView(root);
+    }
+
+    private View goalCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(rounded(FIELD, 14));
+        card.setPadding(dp(14), dp(12), dp(14), dp(14));
+
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(16);
+        card.setLayoutParams(lp);
+
+        TextView title = new TextView(this);
+        title.setText("Цель: аккаунт разработчика Google Play");
+        title.setTextSize(15);
+        title.setTextColor(TEXT);
+        title.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+        card.addView(title);
+
+        int left = Math.max(0, GOAL_USD - RAISED_USD);
+        TextView sum = new TextView(this);
+        sum.setText("Собрано $" + RAISED_USD + " из $" + GOAL_USD + " · осталось $" + left);
+        sum.setTextSize(13);
+        sum.setTextColor(MUTED);
+        sum.setPadding(0, dp(4), 0, dp(10));
+        card.addView(sum);
+
+        android.widget.ProgressBar bar = new android.widget.ProgressBar(
+                this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(GOAL_USD);
+        bar.setProgress(Math.min(RAISED_USD, GOAL_USD));
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        bar.setBackgroundTintList(android.content.res.ColorStateList.valueOf(LINE));
+        card.addView(bar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(6)));
+
+        TextView note = new TextView(this);
+        note.setText("Когда наберём — Кинг выйдет в Play и будет обновляться из магазина.");
+        note.setTextSize(12);
+        note.setTextColor(MUTED);
+        note.setPadding(0, dp(10), 0, 0);
+        card.addView(note);
+
+        return card;
+    }
+
+    private GradientDrawable rounded(int color, int radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(radiusDp));
+        return g;
     }
 
     private void open(String url) {

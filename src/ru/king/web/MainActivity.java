@@ -126,6 +126,7 @@ public class MainActivity extends Activity {
     private long lastSubmitAt = 0;
     private int engine = 0;
     private FrameLayout stage;
+    private FrameLayout adHost;
     private View homeView;
     private View resultsView;
     private LinearLayout resultsBox;
@@ -171,6 +172,12 @@ public class MainActivity extends Activity {
 
         stage = new FrameLayout(this);
         root.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        adHost = new FrameLayout(this);
+        adHost.setBackgroundColor(BAR);
+        adHost.setVisibility(View.GONE);
+        root.addView(adHost, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         web = buildWeb();
         stage.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -2734,6 +2741,17 @@ public class MainActivity extends Activity {
         applyPreferences();
         refreshFavorites();
         if (screen == SCREEN_HOME) address.setHint("Поиск в Кинг веб");
+
+        boolean adsOn = prefs.getBoolean("ads", true);
+        if (adsOn) Ads.attach(this, adHost);
+        else Ads.setVisible(adHost, false);
+        Ads.resume();
+    }
+
+    @Override
+    protected void onPause() {
+        Ads.pause();
+        super.onPause();
     }
 
     @Override
@@ -2756,6 +2774,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (web != null) web.destroy();
+        Ads.destroy();
         super.onDestroy();
     }
 }
