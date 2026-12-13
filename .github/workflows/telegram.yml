@@ -1,0 +1,33 @@
+name: telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "getme | updates | send"
+        required: true
+        default: getme
+      text:
+        description: "текст сообщения для send"
+        required: false
+        default: ""
+      chat_id:
+        description: "кому отправить"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  tg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telegram
+        env:
+          TG: ${{ secrets.KING_TG_TOKEN }}
+          ACT: ${{ github.event.inputs.action }}
+          TEXT: ${{ github.event.inputs.text }}
+          CHAT: ${{ github.event.inputs.chat_id }}
+        run: python3 scripts/tg.py
