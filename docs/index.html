@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кинг — браузер для Android без лишнего шума</title>
+<meta name="description" content="Кинг — лёгкий браузер для Android: свой поиск, тёмная тема, блокировщик рекламы на сайтах, вкладки, история и закладки. Бесплатный APK, без подписок.">
+<link rel="canonical" href="https://alekc1122993.github.io/king/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кинг — браузер для Android">
+<meta property="og:description" content="Свой поиск, тёмная тема, блокировщик рекламы на сайтах. Бесплатный APK.">
+<meta property="og:image" content="https://alekc1122993.github.io/king/promo/promo-wide-1280x720.png">
+<meta property="og:url" content="https://alekc1122993.github.io/king/">
+<meta name="theme-color" content="#16161e">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #16161e; --bar: #1a1b26; --field: #24283b; --text: #c0caf5;
+    --muted: #7a82a0; --gold: #e0af68; --line: #292e42;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(900px 500px at 80% -10%, #2a2540 0%, transparent 60%),
+                var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 0; border-bottom: 1px solid var(--line);
+  }
+  header img { width: 40px; height: 40px; border-radius: 10px; }
+  header b { font-size: 18px; letter-spacing: .12em; color: var(--gold); }
+  header nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  header nav a { color: var(--muted); }
+  .hero {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px;
+    align-items: center; padding: 64px 0 48px;
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 6vw, 72px); line-height: 1.05;
+    margin: 0 0 16px; color: var(--text); font-weight: 600;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0 0 28px; }
+  .btn {
+    display: inline-block; background: var(--gold); color: #16161e;
+    font-weight: 700; padding: 15px 30px; border-radius: 999px;
+    font-size: 17px; box-shadow: 0 8px 30px rgba(224,175,104,.25);
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.06); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .phone {
+    display: block; width: 100%; max-width: 330px; margin: 0 auto;
+    border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
+  h2 { font-size: 26px; margin: 0 0 18px; }
+  section { padding: 46px 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--bar); border: 1px solid var(--line);
+    border-radius: 16px; padding: 20px;
+  }
+  .card b { display: block; color: var(--gold); margin-bottom: 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+  .shots img { width: 100%; border-radius: 16px; border: 1px solid var(--line); }
+  ol.steps { margin: 0; padding-left: 22px; color: var(--muted); }
+  ol.steps li { margin-bottom: 10px; }
+  ol.steps b { color: var(--text); }
+  .support {
+    display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+  }
+  .qr { width: 150px; height: 150px; border-radius: 14px; background: #11121b; padding: 8px; }
+  footer {
+    border-top: 1px solid var(--line); padding: 26px 0 40px;
+    color: var(--muted); font-size: 13px;
+    display: flex; flex-wrap: wrap; gap: 16px;
+  }
+  footer a { color: var(--muted); }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 40px 0 30px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .support { grid-template-columns: 1fr; text-align: center; }
+    .qr { margin: 0 auto; }
+    header nav { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="icon.png" alt="Кинг">
+  <b>КИНГ</b>
+  <nav>
+    <a href="https://github.com/alekc1122993/king">GitHub</a>
+    <a href="privacy.html">Приватность</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Браузер<br><span>без лишнего шума</span></h1>
+    <p>Кинг — лёгкий браузер для Android. Свой поиск, тёмная тема, вкладки,
+       история и блокировщик рекламы на сайтах. Без подписок.</p>
+    <a class="btn" href="https://github.com/alekc1122993/king/releases/latest/download/King.apk">Скачать APK</a>
+    <div class="meta">Android 5.0+ · бесплатно · подпись проверяется системой</div>
+  </div>
+  <img class="phone" src="promo/promo-story-1080x1920.png" alt="Кинг на телефоне">
+</div>
+
+<section>
+  <h2>Что умеет</h2>
+  <div class="grid">
+    <div class="card"><b>Свой поиск</b><p>Кинг веб по умолчанию; Google, Яндекс или DuckDuckGo — в настройках.</p></div>
+    <div class="card"><b>Тёмная тема</b><p>Аккуратный интерфейс, свои шрифты и обои. Глазам приятно и ночью.</p></div>
+    <div class="card"><b>Меньше рекламы</b><p>Блокировщик режет рекламные и трекерные запросы на уровне страницы.</p></div>
+    <div class="card"><b>Всё под рукой</b><p>Вкладки, история, закладки и загрузки — в одном меню, без переходов.</p></div>
+    <div class="card"><b>Перевод и режим ПК</b><p>Перевод сайтов в один тап и переключение «телефон / компьютер».</p></div>
+    <div class="card"><b>Свои скрипты</b><p>Небольшие JS-правки, которые применяются к страницам.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Как выглядит</h2>
+  <div class="shots">
+    <img src="promo/promo-square-1080.png" alt="Главный экран Кинга">
+    <img src="promo/promo-wide-1280x720.png" alt="Кинг — браузер для Android">
+  </div>
+</section>
+
+<section>
+  <h2>Установка</h2>
+  <ol class="steps">
+    <li><b>Скачай APK</b> по кнопке выше — файл <code>King.apk</code> с GitHub.</li>
+    <li><b>Открой файл</b> на телефоне и разреши установку из этого источника.</li>
+    <li><b>Готово.</b> Android 5.0 и новее; обновления встают поверх.</li>
+  </ol>
+</section>
+
+<section class="support">
+  <div>
+    <h2>Поддержать разработку</h2>
+    <p style="color:var(--muted);margin:0">
+      Кинг бесплатный. Внутри приложения — Boosty, DonationAlerts, ЮMoney и TON.
+      Сейчас собираем на аккаунт разработчика Google Play, чтобы Кинг вышел в магазин.
+    </p>
+  </div>
+  <img class="qr" src="qr.png" alt="QR-код на страницу Кинга">
+</section>
+
+<footer>
+  <span>© 2026 Кинг · MIT</span>
+  <a href="https://github.com/alekc1122993/king">Исходники</a>
+  <a href="privacy.html">Политика конфиденциальности</a>
+  <a href="privacy-en.html">Privacy (EN)</a>
+  <a href="https://github.com/alekc1122993/king/issues">Ошибки и идеи</a>
+</footer>
+
+</div>
+</body>
+</html>
