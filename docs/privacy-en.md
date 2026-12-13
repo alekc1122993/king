@@ -1,6 +1,6 @@
 # King privacy policy
 
-**Effective December 12, 2026.**
+**Effective December 13, 2026.**
 
 King is a browser for Android. It is built so your data stays with you.
 
@@ -17,13 +17,22 @@ King is a browser for Android. It is built so your data stays with you.
 ## What we do not do
 
 - No analytics, no tracking, no data sent to our servers.
-- No sharing with third parties.
+- No sharing with third parties except the Google AdMob advertising SDK (see below).
 - We do not read your pages, passwords or history.
 
 ## Third parties
 
 Sites you open (search engines, social networks, mail) process data under their own
 policies. The ad blocker limits ad and tracker requests but does not change those rules.
+
+## Advertising
+
+The free version shows a Google AdMob banner at the bottom of the screen. To serve ads,
+Google's SDK may process the advertising ID, IP address, device model and Android
+version, and ad impression/click data. We receive only aggregated impression statistics,
+not your personal data. You can turn off ad personalization in Google settings and hide
+the banner in King's settings. Google policy:
+https://policies.google.com/technologies/ads
 
 ## Children
 

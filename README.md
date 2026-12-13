@@ -3,10 +3,12 @@
 **Кинг** — лёгкий браузер для Android на WebView: свой поиск, тёмная тема, блокировщик
 рекламы и трекеров, свои скрипты и быстрые входы в аккаунты.
 
+![Кинг — браузер без лишнего шума](store/promo/promo-wide-1280x720.png)
+
 <p>
 <img alt="Android" src="https://img.shields.io/badge/Android-5.0%2B-3ddc84">
 <img alt="ARM" src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-blue">
-<img alt="Версия" src="https://img.shields.io/badge/версия-2.6-8a2be2">
+<img alt="Версия" src="https://img.shields.io/badge/версия-3.0-8a2be2">
 </p>
 
 ## Возможности
@@ -20,15 +22,16 @@
 - **Быстрый вход** в Google, Яндекс, GitHub и VK из настроек.
 - **Камера, микрофон, геолокация** — только если сам включил в настройках.
 - **Поддержать автора** — Boosty, DonationAlerts, ЮMoney, USDT (TON) и TON прямо в настройках.
+- **Реклама** — один баннер внизу экрана; выключается в настройках.
 - Без нативного кода: **один APK на ARMv7, ARMv8 (32-бит) и ARM64**.
 
 ## Установка
 
-1. Скачай `King-2.6.apk` из [Releases](../../releases).
+1. Скачай `King.apk` из [Releases](../../releases).
 2. Открой файл на телефоне и разреши установку из этого источника.
 3. Android 5.0 (API 21) и новее.
 
-Обновления встают поверх: подпись не меняется от версии к версии.
+Обновления встают поверх: релизы подписаны одним ключом.
 
 ## Сборка
 
@@ -38,7 +41,14 @@ build-tools. Скрипт `tools/fetch.sh` копирует их из устан
 ```sh
 export ANDROID_HOME=$HOME/Android/Sdk
 ./tools/fetch.sh          # android.jar, r8.jar, apksig.jar, debug.keystore
-./build.sh                # соберёт и подпишет King.apk
+./build.sh                # соберёт и подпишет King.apk (без рекламного SDK)
+```
+
+Сборка с рекламой и AAB — через Gradle (нужны SDK 35 и JDK 17):
+
+```sh
+gradle :app:assembleRelease   # APK с AdMob
+gradle :app:bundleRelease     # AAB для Google Play
 ```
 
 Структура:
@@ -50,7 +60,9 @@ export ANDROID_HOME=$HOME/Android/Sdk
 | `app/assets/` | Шрифты и прочие ассеты |
 | `base.apk` | Оболочка: манифест, иконка, resources.arsc |
 | `build.sh` | javac → D8 → упаковка → подпись |
+| `app/build.gradle` | Gradle-сборка с Google Mobile Ads и AAB |
 | `Sign.java` | Подпись APK схемами v1+v2+v3 |
+| `store/promo/` | Промо-картинки и тексты для соцсетей |
 
 ## Архитектуры
 
