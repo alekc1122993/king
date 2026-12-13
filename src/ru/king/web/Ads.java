@@ -62,6 +62,7 @@ final class Ads {
                     .invoke(null, activity, listener);
         } catch (Throwable t) {
             failed = true;
+            android.util.Log.w("KingAds", "SDK не инициализировался", t);
         }
     }
 
@@ -103,8 +104,9 @@ final class Ads {
                     adViewClass.getMethod("setAdSize", adSizeClass).invoke(adView, size);
                     adViewClass.getMethod("setAdUnitId", String.class).invoke(adView, BANNER_UNIT);
 
-                    Object builder = requestClass.getMethod("builder").invoke(null);
-                    Object request = builder.getClass().getMethod("build").invoke(builder);
+                    Class<?> builderClass = Class.forName("com.google.android.gms.ads.AdRequest$Builder");
+                    Object builder = builderClass.getConstructor().newInstance();
+                    Object request = builderClass.getMethod("build").invoke(builder);
 
                     host.addView((View) adView, new FrameLayout.LayoutParams(
                             FrameLayout.LayoutParams.MATCH_PARENT,
@@ -114,9 +116,11 @@ final class Ads {
 
                     adViewClass.getMethod("loadAd", requestClass).invoke(adView, request);
                     banner = adView;
+                    android.util.Log.i("KingAds", "баннер создан");
                 } catch (Throwable t) {
                     failed = true;
                     host.setVisibility(View.GONE);
+                    android.util.Log.w("KingAds", "баннер не создан", t);
                 }
             }
         });
