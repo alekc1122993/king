@@ -45,4 +45,4 @@ the top changes too.
 
 ## Contact
 
-Privacy questions: anime1122961@gmail.com
+Privacy questions: kingbrowserapp@gmail.com

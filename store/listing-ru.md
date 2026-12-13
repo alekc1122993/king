@@ -46,7 +46,7 @@ Google, Яндекс или DuckDuckGo.
 Инструменты / Связь (Communication)
 
 ## Контакт
-anime1122961@gmail.com
+kingbrowserapp@gmail.com
 
 ## Теги
 браузер, webview, adblock, тёмная тема, поиск

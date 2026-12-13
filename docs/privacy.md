@@ -46,4 +46,4 @@ https://policies.google.com/technologies/ads
 
 ## Контакты
 
-По вопросам конфиденциальности: anime1122961@gmail.com
+По вопросам конфиденциальности: kingbrowserapp@gmail.com

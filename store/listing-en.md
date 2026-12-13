@@ -45,7 +45,7 @@ address bar, tabs and history.
 Tools / Communication
 
 ## Contact
-anime1122961@gmail.com
+kingbrowserapp@gmail.com
 
 ## Tags
 browser, webview, adblock, dark theme, search
